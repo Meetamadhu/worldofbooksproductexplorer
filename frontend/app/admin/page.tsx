@@ -85,15 +85,21 @@ export default function AdminPage() {
     setMessage('');
 
     try {
-      await api.triggerScrape(url, type);
-      setMessage(`${label} scrape started.`);
-      setTimeout(() => {
-        fetchJobs();
-        fetchStats();
-      }, 1500);
+      const job = (await api.triggerScrape(url, type)) as ScrapeJob;
+      if (job?.id) {
+        setJobs((current) => [job, ...current.filter((item) => item.id !== job.id)].slice(0, 20));
+      }
+      if (job?.status === 'failed') {
+        setMessage(job.errorLog || `Failed to start ${label} scrape.`);
+      } else {
+        const count = job?.itemsScraped ? ` (${job.itemsScraped} items)` : '';
+        setMessage(`${label} scrape completed${count}.`);
+      }
+      fetchStats();
     } catch (error) {
       console.error('Failed to trigger scrape', error);
-      setMessage(`Failed to start ${label} scrape.`);
+      const detail = error instanceof Error ? error.message : '';
+      setMessage(detail ? `Failed to start ${label} scrape. ${detail}` : `Failed to start ${label} scrape.`);
     } finally {
       setLoading(null);
     }

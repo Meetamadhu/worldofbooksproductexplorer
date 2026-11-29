@@ -1,4 +1,8 @@
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4001/api';
+const configured = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '');
+
+// Same-origin /api when the separate Nest server is not configured.
+// That is what the Vercel deployment uses.
+export const API_BASE_URL = configured || '/api';
 
 export const ITEMS_PER_PAGE = 12;
 

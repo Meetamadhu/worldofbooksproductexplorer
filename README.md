@@ -1,6 +1,6 @@
 # Product Data Explorer
 
-A production-ready, full-stack product exploration platform that enables users to browse and discover products from World of Books through a hierarchical navigation system powered by real-time web scraping.This was built as part of assignment for submission .tHIS SCRAPES WORLD OF BOOKS
+A production-ready, full-stack product exploration platform that enables users to browse and discover products from World of Books through a hierarchical navigation system powered by real-time web scraping.This was built as part of assignment for submission .This scrapes world of books.
 
 ## 🌐 Live Demo
 
